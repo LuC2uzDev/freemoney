@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM OVERRIDE v2.0</title>
+    <style>
+        /* ตกแต่งหน้าเว็บให้ดูเหมือนหน้าจอแฮกเกอร์ */
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            margin-top: 20vh;
+        }
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 5px #0f0;
+        }
+        input {
+            background: transparent;
+            border: 1px solid #0f0;
+            color: #0f0;
+            padding: 10px;
+            margin: 10px;
+            width: 250px;
+            font-family: inherit;
+            font-size: 1em;
+            outline: none;
+        }
+        input::placeholder {
+            color: #070;
+        }
+        button {
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #fff;
+            color: #000;
+        }
+        #status {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #ff3333;
+        }
+
+        /* ส่วนของ Jumpscare ที่ถูกซ่อนไว้ตอนแรก */
+        #jumpscare {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 9999;
+        }
+        #jumpscare img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <h1>>> HACKING TERMINAL <<</h1>
+        <p>Enter Target Name or IP Address to bypass security:</p>
+        <input type="text" placeholder="Target Name / IP" id="targetInfo"><br>
+        <button onclick="startHack()">INITIATE ATTACK</button>
+        <div id="status"></div>
+    </div>
+
+    <div id="jumpscare">
+        <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Scary Face">
+    </div>
+
+    <audio id="scream" src="freesound_community-cringe-scare-47561.ogg" type="audio/ogg" preload="auto"></audio>
+
+    <script>
+        function startHack() {
+            const target = document.getElementById('targetInfo').value;
+            if(!target) {
+                alert("ERROR: Please enter a target!");
+                return;
+            }
+
+            const status = document.getElementById('status');
+            const button = document.querySelector('button');
+            
+            // ปิดปุ่มเพื่อไม่ให้กดซ้ำ
+            button.disabled = true;
+            
+            // แสดงข้อความหลอกๆ ว่ากำลังแฮก
+            status.innerText = "[*] Bypassing mainframe firewall...";
+
+            setTimeout(() => { 
+                status.innerText = "[*] Extracting hidden passwords..."; 
+            }, 1000);
+            
+            setTimeout(() => { 
+                status.innerText = "[!] Access Granted. Downloading sensitive data..."; 
+            }, 2000);
+
+            // เซอร์ไพรส์! โชว์ Jumpscare หลังจากผ่านไป 4.5 วินาที
+            setTimeout(() => {
+                document.getElementById('mainBox').style.display = 'none';
+                document.getElementById('jumpscare').style.display = 'block';
+                
+                // เล่นเสียง
+                const audio = document.getElementById('scream');
+                audio.volume = 1.0;
+                audio.play().catch(e => console.log("เบราว์เซอร์บล็อกการเล่นเสียงอัตโนมัติ"));
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
